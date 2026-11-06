@@ -3,7 +3,7 @@ import os
 import matplotlib.pyplot as plt
 from params import SPAN, WIDER_SPAN, HEIGHTS, SNOW_DENSITY, G
 from fetch_snow import fetch_snow, design_depth
-from truss import design
+from truss import design, left_half
 from sweep import height_sweep, best_height, self_weight_change
 from plots import draw_truss, plot_sweep
 
@@ -21,6 +21,9 @@ sweep.to_csv("results/sweep.csv", index=False)
 print(f"Design snow: {depth:.2f} m deep = {SNOW_DENSITY * G * depth:.0f} Pa on the roof")
 print(f"Best height: {best['height_m']:.1f} m, truss weight {best['weight_kg']:.1f} kg, "
       f"all members {1000 * d['side']:.0f} mm square")
+print("Member lengths, left side (the right side mirrors it):")
+for i, j, L in left_half(d):
+    print(f"  joints {i}-{j}: {L:.3f} m")
 print(f"Largest tension {d['forces'].max():.0f} N, compression {d['forces'].min():.0f} N")
 print(f"Self-weight changes the design weight by {self_weight_change(SPAN, best['height_m'], depth):.1f}%")
 print(f"{WIDER_SPAN:.0f} m span: best height {wider['height_m']:.1f} m, weight {wider['weight_kg']:.1f} kg")

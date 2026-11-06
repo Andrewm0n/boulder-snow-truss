@@ -76,5 +76,12 @@ def design(span, height, depth, snow_density=SNOW_DENSITY, self_weight=False):
         forces, _ = solve_truss(nodes, members, supports, loads)
         side = common_side(forces, lengths)
     weight = WOOD_DENSITY * side**2 * lengths.sum()
-    return {"nodes": nodes, "members": members, "forces": forces,
+    return {"nodes": nodes, "members": members, "forces": forces, "lengths": lengths,
             "side": side, "weight": weight}
+
+
+def left_half(d):
+    """(joint i, joint j, length in m) for the left half; the right side mirrors it."""
+    center = d["nodes"][2][0]
+    return [(i, j, L) for (i, j), L in zip(d["members"], d["lengths"])
+            if d["nodes"][i][0] <= center and d["nodes"][j][0] <= center]

@@ -1,6 +1,6 @@
 """Verification: the code must reproduce cases we solved by hand."""
 import numpy as np
-from truss import pratt_truss, snow_loads, solve_truss, member_side, common_side
+from truss import pratt_truss, snow_loads, solve_truss, member_side, common_side, design, left_half
 
 # 1. Triangle from the brief, solved by the method of joints
 nodes = np.array([[0, 0], [2, 0], [1, 1]])
@@ -31,4 +31,6 @@ sin = (h / 2) / np.hypot(p, h / 2)                       # top chord slope
 expected = [3 * P * p / h] * 4 + [-1.5 * P / sin, -P / sin, -P / sin, -1.5 * P / sin]   # chords
 expected += [0, P, 0, -0.5 * P / sin, -0.5 * P / sin]    # verticals, diagonals
 assert np.allclose(forces, expected, atol=1e-6), forces
+lengths = {(i, j): L for i, j, L in left_half(design(8, 1.5, 0.5))}
+assert len(lengths) == 7 and np.isclose(lengths[0, 5], np.hypot(p, h / 2))    # end top chord
 print(f"Pratt forces: OK, supports carry {total_snow:.0f} N")

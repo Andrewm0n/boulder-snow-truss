@@ -9,6 +9,9 @@ def draw_truss(ax, d):
         y = [d["nodes"][i][1], d["nodes"][j][1]]
         color = "gray" if abs(F) < 1 else ("red" if F > 0 else "blue")
         ax.plot(x, y, color=color, linewidth=100 * d["side"])    # 50 mm draws 5 points wide
+    for k, (x, y) in enumerate(d["nodes"]):    # joint numbers, matching truss.py
+        ax.annotate(str(k), (x, y), xytext=(0, -13 if k < 5 else 7), textcoords="offset points",
+                    ha="center", fontsize=8, color="dimgray")
     ax.set_aspect("equal")
     ax.set_xlabel("x (m)")
     ax.set_ylabel("y (m)")
