@@ -1,0 +1,3 @@
+source: https://query1.finance.yahoo.com/v8/finance/chart/LBR=F
+(Yahoo Finance quote for CME lumber futures, a wholesale mill price)
+fetched: 2026-11-10

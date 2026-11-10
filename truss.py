@@ -1,6 +1,9 @@
 """Core model: build a Pratt roof truss, solve member forces, size members."""
 import numpy as np
-from params import G, SPACING, FT, FC, E_MIN, WOOD_DENSITY, SNOW_DENSITY, MIN_SIDE
+from params import G, SPACING, FT, FC, E_MIN, WOOD_DENSITY, SNOW_DENSITY, MIN_SIDE, BOARD_FOOT
+
+# What each member is, in the same order as members in pratt_truss
+MEMBER_TYPES = ["bottom chord"] * 4 + ["top chord"] * 4 + ["side post", "center post", "side post"] + ["diagonal"] * 2
 
 
 def pratt_truss(span, height):
@@ -80,8 +83,12 @@ def design(span, height, depth, snow_density=SNOW_DENSITY, self_weight=False):
             "side": side, "weight": weight}
 
 
-def left_half(d):
-    """(joint i, joint j, length in m) for the left half; the right side mirrors it."""
-    center = d["nodes"][2][0]
-    return [(i, j, L) for (i, j), L in zip(d["members"], d["lengths"])
-            if d["nodes"][i][0] <= center and d["nodes"][j][0] <= center]
+def cut_list(d):
+    """(member type, how many, length in m) for the whole truss."""
+    types = list(dict.fromkeys(MEMBER_TYPES))    # each type once, in order
+    return [(t, MEMBER_TYPES.count(t), d["lengths"][MEMBER_TYPES.index(t)]) for t in types]
+
+
+def lumber_cost(weight, price):
+    """Lumber cost ($) for a truss weight (kg), at a price in $ per board foot."""
+    return weight / WOOD_DENSITY / BOARD_FOOT * price

@@ -22,3 +22,7 @@ FC = 9.31e6                # allowable compression stress, 1350 psi (Pa)
 E_MIN = 4.00e9             # stiffness for buckling design, 580,000 psi (Pa)
 WOOD_DENSITY = 545         # Douglas fir, Coast, 12% moisture (kg/m^3); USDA FPL Bulletin 208
 MIN_SIDE = 0.038           # smallest member allowed, 1.5 in lumber thickness (m)
+
+# Lumber price (fetch_price.py saves a live one; this is used if none is saved)
+BOARD_FOOT = 0.0023597     # 1 ft x 1 ft x 1 in of lumber (m^3)
+LUMBER_PRICE_FALLBACK = 0.516   # $ per board foot: CME lumber futures (mill price) on 2026-11-10

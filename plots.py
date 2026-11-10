@@ -1,4 +1,6 @@
-"""The two figures: the truss itself, and weight vs height."""
+"""The two figures, and the text summary shared by main.py and slider.py."""
+from itertools import zip_longest
+from truss import cut_list, lumber_cost
 
 
 def draw_truss(ax, d):
@@ -19,12 +21,38 @@ def draw_truss(ax, d):
                  "(red tension, blue compression, gray zero)")
 
 
-def plot_sweep(ax, sweep, best):
-    """Weight vs height with the lightest design marked."""
+def plot_sweep(ax, sweep, best, price):
+    """Weight vs height with the lightest design marked, and lumber cost on the right axis."""
     ax.clear()
     ax.plot(sweep["height_m"], sweep["weight_kg"], "k.-")
-    ax.plot(best["height_m"], best["weight_kg"], "go", markersize=10,
-            label=f"best: {best['height_m']:.1f} m, {best['weight_kg']:.1f} kg")
+    ax.axvline(best["height_m"], color="green", linestyle="--", linewidth=1)
+    ax.plot(best["height_m"], best["weight_kg"], "o", color="green", markersize=14,
+            fillstyle="none", markeredgewidth=2)
+    cost = lumber_cost(best["weight_kg"], price)
+    ax.annotate(f"Estimated lumber cost: ${cost:.0f}", (best["height_m"], best["weight_kg"]),
+                xytext=(30, 45), textcoords="offset points", arrowprops={"arrowstyle": "->"},
+                bbox={"boxstyle": "round", "facecolor": "lightyellow"})
+    dollars = ax.secondary_yaxis("right", functions=(lambda w: lumber_cost(w, price),
+                                                      lambda c: c / lumber_cost(1, price)))
+    dollars.set_ylabel("Lumber cost ($)")
+    ax.set_title(f"Lightest truss: {best['height_m']:.1f} m tall, {best['weight_kg']:.1f} kg")
     ax.set_xlabel("Truss height (m)")
     ax.set_ylabel("Truss weight (kg)")
-    ax.legend()
+
+
+def summary_text(d, depth, density, height, self_weight, price):
+    """Three labeled columns: the design, its forces, and a cut list for the whole truss."""
+    design = ["DESIGN",
+              f"Height      {height:.1f} m (lightest)",
+              f"Thickness   {1000 * d['side']:.0f} mm square",
+              f"Weight      {d['weight']:.1f} kg",
+              f"Cost        ${lumber_cost(d['weight'], price):.0f} (estimate)",
+              f"Snow        {depth:.2f} m deep at {density:.0f} kg/m^3"]
+    forces = ["FORCES",
+              f"Max tension      {d['forces'].max():,.0f} N",
+              f"Max compression  {-d['forces'].min():,.0f} N",
+              f"Self-weight      +{self_weight:.1f}%"]
+    cuts = ["CUT LIST (joint to joint)"] + [f"{count} x {name:<13}{L:.2f} m"
+                                         for name, count, L in cut_list(d)]
+    rows = zip_longest(design, forces, cuts, fillvalue="")
+    return "\n".join(a.ljust(39) + b.ljust(29) + c for a, b, c in rows)
