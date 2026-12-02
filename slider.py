@@ -38,4 +38,5 @@ def update(_):
 for slider in (span_slider, density_slider):
     slider.on_changed(update)
 update(None)
+fig.savefig("results/window.png", dpi=200, bbox_inches="tight")    # the window, saved from code
 plt.show()
