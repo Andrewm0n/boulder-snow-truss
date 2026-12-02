@@ -27,7 +27,8 @@ print(f"\nWhat if: {WIDER_SPAN:.0f} m span: best height {wider['height_m']:.1f} 
 
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8, 8))
 draw_truss(ax1, d)
+ax1.set_ylim(-0.6, best["height_m"] + 0.5)    # room for the joint numbers
 plot_sweep(ax2, sweep, best, lumber_price())
 fig.tight_layout()
-fig.savefig("results/plots.png", dpi=200)
+fig.savefig("results/plots.png", dpi=200, bbox_inches="tight")
 plt.show()

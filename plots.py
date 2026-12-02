@@ -29,7 +29,7 @@ def plot_sweep(ax, sweep, best, price):
     ax.plot(best["height_m"], best["weight_kg"], "o", color="green", markersize=14,
             fillstyle="none", markeredgewidth=2)
     cost = lumber_cost(best["weight_kg"], price)
-    ax.annotate(f"Estimated lumber cost: ${cost:.0f}", (best["height_m"], best["weight_kg"]),
+    ax.annotate(f"Wholesale lumber cost: ${cost:.0f}", (best["height_m"], best["weight_kg"]),
                 xytext=(30, 45), textcoords="offset points", arrowprops={"arrowstyle": "->"},
                 bbox={"boxstyle": "round", "facecolor": "lightyellow"})
     dollars = ax.secondary_yaxis("right", functions=(lambda w: lumber_cost(w, price),
@@ -46,7 +46,7 @@ def summary_text(d, depth, density, height, self_weight, price):
               f"Height      {height:.1f} m (lightest)",
               f"Thickness   {1000 * d['side']:.0f} mm square",
               f"Weight      {d['weight']:.1f} kg",
-              f"Cost        ${lumber_cost(d['weight'], price):.0f} (estimate)",
+              f"Cost        ${lumber_cost(d['weight'], price):.0f} (wholesale)",
               f"Snow        {depth:.2f} m deep at {density:.0f} kg/m^3"]
     forces = ["FORCES",
               f"Max tension      {d['forces'].max():,.0f} N",
