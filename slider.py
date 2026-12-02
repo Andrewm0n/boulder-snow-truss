@@ -14,7 +14,7 @@ fig, (ax_truss, ax_curve) = plt.subplots(2, 1, figsize=(9, 10))
 fig.subplots_adjust(left=0.1, right=0.88, top=0.95, bottom=0.34, hspace=0.45)
 readout = fig.text(0.04, 0.265, "", family="monospace", fontsize=9, va="top")
 span_slider = Slider(fig.add_axes([0.28, 0.10, 0.52, 0.025]), "Span (m)", 6, 12,
-                     valinit=SPAN, initcolor="none")
+                     valinit=SPAN, valstep=0.1, initcolor="none")
 density_slider = Slider(fig.add_axes([0.28, 0.06, 0.52, 0.025]), "Snow density (kg/m³)",
                         100, 300, valinit=SNOW_DENSITY, initcolor="none")
 
