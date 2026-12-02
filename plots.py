@@ -1,5 +1,6 @@
-"""The two figures, and the text summary shared by main.py and slider.py."""
+"""The figures, and the text summary shared by main.py and slider.py."""
 from itertools import zip_longest
+import pandas as pd
 from truss import cut_list, lumber_cost
 
 
@@ -38,6 +39,18 @@ def plot_sweep(ax, sweep, best, price):
     ax.set_title(f"Lightest truss: {best['height_m']:.1f} m tall, {best['weight_kg']:.1f} kg")
     ax.set_xlabel("Truss height (m)")
     ax.set_ylabel("Truss weight (kg)")
+
+
+def plot_snow_history(ax, snow):
+    """Daily snow depth (m) for the whole history, with the design day marked."""
+    dates = pd.to_datetime(snow["time"])
+    worst = snow["snow_depth_max"].idxmax()
+    ax.plot(dates, snow["snow_depth_max"], color="steelblue", linewidth=0.7, label="Daily maximum depth")
+    ax.plot(dates[worst], snow["snow_depth_max"][worst], "ro",
+            label=f"Design depth: {snow['snow_depth_max'][worst]:.2f} m on {snow['time'][worst]}")
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Snow depth (m)")
+    ax.legend()
 
 
 def summary_text(d, depth, density, height, self_weight, price):
