@@ -3,7 +3,7 @@ import numpy as np
 from truss import pratt_truss, snow_loads, solve_truss, member_side, common_side, design
 from truss import MEMBER_TYPES, cut_list, lumber_cost
 
-# 1. Triangle from the brief, solved by the method of joints
+# 1. Simple triangle, solved by the method of joints by hand
 nodes = np.array([[0, 0], [2, 0], [1, 1]])
 members = [(0, 1), (0, 2), (1, 2)]
 loads = np.array([0, 0, 0, 0, 0, -1000])
