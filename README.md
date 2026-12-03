@@ -67,10 +67,8 @@ All constants, with units and sources, are in `params.py`.
 
 ## Spec history
 
-Kept as the project went, dated:
-
-- `proposal.pdf`: the proposal (Nov 5)
-- the Git commit history of this repository
+The dated spec changes are in the Specify section of our report, and the Git commit
+history of this repository shows each change as it was made.
 
 ## Limitations
 
