@@ -7,7 +7,7 @@ MCEN 1030 final project, Fall 2026. Team: Andrew Stollmeyer, Max Williams.
 
 **Answer:** for an 8 m span with trusses 0.6 m apart, the lightest truss is about
 **1.8 m tall**, with every member **52 mm square**, weighing **36.5 kg**. Any height
-from about 1.2 to 2.6 m is within 5% of that weight.
+from about 1.3 to 2.6 m is within 5% of that weight.
 
 ![Figure 1: the lightest 8 m truss (red tension, blue compression, gray zero force), and truss weight and wholesale lumber cost against height](results/plots.png)
 
