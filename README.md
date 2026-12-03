@@ -67,7 +67,8 @@ All constants, with units and sources, are in `params.py`.
 
 ## Spec history
 
-The dated spec changes are in the Specify section of our report, and the Git commit
+The dated spec changes are in [spec_history.md](spec_history.md) and the Specify section
+of our report, and the Git commit
 history of this repository shows each change as it was made.
 
 ## Limitations
