@@ -71,7 +71,6 @@ All constants, with units and sources, are in `params.py`.
 Kept as the project went, dated:
 
 - `proposal.pdf`: the proposal (Nov 5)
-- `ai_log.md`: AI prompts, what came back, and what we changed
 - the Git commit history of this repository
 
 ## Limitations
