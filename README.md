@@ -38,7 +38,6 @@ is heavy because its members are long.*
 | `python slider.py` | Interactive window: set span and snow density, see the lightest truss; saves Figure 3 (`results/window.png`) |
 | `python verify.py` | Checks the code against hand-solved cases |
 | `python uncertainty.py` | Best height and weight at snow densities of 100, 200 and 300 kg/m³; saves Figure 4 (`results/density.png`) |
-| `python compare.py` | Prints the truss so its forces can be checked in an online truss calculator |
 | `python fetch_snow.py` | Downloads the snow history again (needs internet) |
 | `python fetch_price.py` | Refreshes the lumber price (needs internet) |
 
@@ -64,7 +63,7 @@ All constants, with units and sources, are in `params.py`.
 | `sweep.py` | Designs a truss at every height and finds the lightest; self-weight test |
 | `plots.py` | The truss diagram, the weight-and-cost curve, and the text summary |
 | `main.py`, `slider.py` | The analysis script and the interactive window |
-| `verify.py`, `uncertainty.py`, `compare.py` | Checks and uncertainty |
+| `verify.py`, `uncertainty.py` | Checks and uncertainty |
 
 ## Spec history
 
