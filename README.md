@@ -3,7 +3,7 @@
 How tall should a wooden Pratt roof truss be to carry the deepest Boulder snow in
 20 years of weather-model data with the least lumber?
 
-MCEN 1030 final project, Fall 2026. Team: [Person A name], [Person B name].
+MCEN 1030 final project, Fall 2026. Team: Andrew Stollmeyer, Max Williams.
 
 **Answer:** for an 8 m span with trusses 0.6 m apart, the lightest truss is about
 **1.8 m tall**, with every member **52 mm square**, weighing **36.5 kg**. Any height
@@ -29,15 +29,15 @@ is heavy because its members are long.*
    python main.py
    ```
 
-   It prints the design summary, saves `results/sweep.csv` and `results/plots.png`,
-   and opens the plots. On Windows you can type `py` instead of `python`.
+   It prints the design summary, saves `results/sweep.csv`, `results/plots.png`
+   (Figure 1) and `results/snow_history.png` (Figure 2), and opens the plots. On Windows you can type `py` instead of `python`.
 
 | Command | What it does |
 |---|---|
-| `python main.py` | Full analysis: lightest height, summary, Figure 1 (start here) |
-| `python slider.py` | Interactive window: set span and snow density, see the lightest truss |
+| `python main.py` | Full analysis: lightest height, summary, Figures 1 and 2 (start here) |
+| `python slider.py` | Interactive window: set span and snow density, see the lightest truss; saves Figure 3 (`results/window.png`) |
 | `python verify.py` | Checks the code against hand-solved cases |
-| `python uncertainty.py` | Best height and weight at snow densities of 100, 200 and 300 kg/m³ |
+| `python uncertainty.py` | Best height and weight at snow densities of 100, 200 and 300 kg/m³; saves Figure 4 (`results/density.png`) |
 | `python compare.py` | Prints the truss so its forces can be checked in an online truss calculator |
 | `python fetch_snow.py` | Downloads the snow history again (needs internet) |
 | `python fetch_price.py` | Refreshes the lumber price (needs internet) |
